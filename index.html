@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iborrion</title>
+<meta name="description" content="Iborrion helps enterprises deliver software and programs in the age of AI. Home of APEX, the post-Agile framework for human-AI teams.">
+<style>
+:root {
+  --navy: #0f172a;
+  --slate: #1e293b;
+  --text: #334155;
+  --text-light: #64748b;
+  --accent: #2563eb;
+  --accent-light: #3b82f6;
+  --accent-bg: #eff6ff;
+  --surface: #f8fafc;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --gold: #d97706;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--text); line-height: 1.65; background: var(--white); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+nav { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(15,23,42,0.97); backdrop-filter: blur(12px); height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(1.5rem, 4vw, 3rem); border-bottom: 1px solid rgba(255,255,255,0.06); }
+.nav-logo { color: #fff; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { color: #94a3b8; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: #fff; }
+.nav-cta { background: var(--accent); color: #fff !important; padding: 0.45rem 1.1rem; border-radius: 6px; font-weight: 600; transition: background 0.2s; }
+.nav-cta:hover { background: var(--accent-light); }
+.menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem); }
+section { padding: clamp(4rem, 8vw, 6rem) 0; }
+.label { text-transform: uppercase; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.75rem; }
+.section-title { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 1rem; color: var(--slate); }
+.section-sub { color: var(--text-light); font-size: 1.05rem; max-width: 580px; margin-bottom: 2.5rem; }
+.hero { min-height: 100vh; display: flex; align-items: center; background: var(--navy); padding: 5rem 0 4rem; position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; top: 0; right: 0; width: 60%; height: 100%; background: radial-gradient(ellipse at 70% 30%, rgba(37,99,235,0.07) 0%, transparent 70%); }
+.hero .container { position: relative; z-index: 1; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(37,99,235,0.12); border: 1px solid rgba(37,99,235,0.2); border-radius: 100px; padding: 0.35rem 1rem; font-size: 0.8rem; font-weight: 600; color: var(--accent-light); margin-bottom: 1.5rem; }
+.hero h1 { color: #fff; font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.12; max-width: 720px; margin-bottom: 1.25rem; }
+.hero h1 em { font-style: normal; color: var(--accent-light); }
+.hero-desc { color: #94a3b8; font-size: 1.15rem; max-width: 540px; margin-bottom: 2.5rem; line-height: 1.65; }
+.hero-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; transition: all 0.2s; border: none; cursor: pointer; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); }
+.btn-ghost { border: 1.5px solid #334155; color: #cbd5e1; background: transparent; }
+.btn-ghost:hover { border-color: var(--accent); color: #fff; }
+.apex-banner { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-top: 1px solid rgba(255,255,255,0.05); }
+.apex-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.apex-text .label { color: var(--gold); }
+.apex-text h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 1rem; }
+.apex-text p { color: #94a3b8; font-size: 1rem; margin-bottom: 1.5rem; }
+.apex-thesis { font-size: 1.1rem; color: #e2e8f0; font-weight: 500; padding-left: 1rem; border-left: 3px solid var(--gold); margin-bottom: 2rem; line-height: 1.5; }
+.pillars-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.pillar-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 1.25rem; transition: border-color 0.2s; }
+.pillar-card:hover { border-color: rgba(37,99,235,0.3); }
+.pillar-num { font-size: 0.7rem; font-weight: 700; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.35rem; }
+.pillar-card h4 { color: #e2e8f0; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+.pillar-card p { color: #64748b; font-size: 0.78rem; line-height: 1.5; }
+.pillar-card.full-width { grid-column: 1 / -1; }
+.maturity-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 2rem; }
+.maturity-step { padding: 1.5rem 1.25rem; border: 1px solid var(--border); position: relative; }
+.maturity-step:first-child { border-radius: 10px 0 0 10px; }
+.maturity-step:last-child { border-radius: 0 10px 10px 0; }
+.maturity-step .level { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+.maturity-step h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+.maturity-step p { font-size: 0.78rem; color: var(--text-light); line-height: 1.5; }
+.maturity-step::after { content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); width: 10px; height: 10px; background: var(--accent); border-radius: 50%; z-index: 1; }
+.maturity-step:last-child::after { display: none; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+.svc { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 1.75rem; transition: all 0.2s; }
+.svc:hover { border-color: var(--accent); box-shadow: 0 4px 20px rgba(37,99,235,0.06); }
+.svc h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.svc p { font-size: 0.9rem; color: var(--text-light); }
+.about-layout { display: grid; grid-template-columns: 5fr 4fr; gap: 4rem; align-items: start; }
+.about-text h2 { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; letter-spacing: -0.025em; }
+.about-text p { color: var(--text-light); margin-bottom: 1rem; }
+.creds { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.5rem; }
+.cred { background: var(--accent-bg); color: var(--accent); padding: 0.3rem 0.7rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.about-stat { background: var(--surface); border-radius: 10px; padding: 1.5rem; text-align: center; }
+.about-stat .num { font-size: 1.75rem; font-weight: 800; color: var(--accent); }
+.about-stat .txt { font-size: 0.8rem; color: var(--text-light); margin-top: 0.25rem; }
+.ind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
+.ind { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1rem; background: var(--white); border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; font-weight: 600; }
+.ind-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.contact-section { background: var(--navy); color: #fff; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.contact-info h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: 0.75rem; }
+.contact-info p { color: #94a3b8; margin-bottom: 1.5rem; }
+.contact-line { color: #cbd5e1; margin-bottom: 0.6rem; font-size: 0.9rem; }
+.contact-line strong { color: #fff; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 0.75rem 1rem; border: 1px solid #334155; border-radius: 8px; background: rgba(255,255,255,0.04); color: #fff; font-size: 0.9rem; margin-bottom: 0.75rem; font-family: inherit; transition: border 0.2s; }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: #475569; }
+.contact-form textarea { height: 100px; resize: vertical; }
+.contact-form button { width: 100%; padding: 0.75rem; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+.contact-form button:hover { background: var(--accent-light); }
+footer { background: #0a0f1a; padding: 1.5rem; text-align: center; color: #475569; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.04); }
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .menu-toggle { display: block; }
+  .apex-inner, .about-layout, .contact-grid { grid-template-columns: 1fr; }
+  .maturity-track { grid-template-columns: 1fr; }
+  .maturity-step { border-radius: 0 !important; }
+  .maturity-step::after { display: none; }
+  .pillars-visual { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">Iborrion</div>
+  <div class="nav-links">
+    <a href="#apex">APEX</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-cta">Get in Touch</a>
+  </div>
+  <button class="menu-toggle" onclick="document.querySelector('.nav-links').style.display=document.querySelector('.nav-links').style.display==='flex'?'none':'flex'">&#9776;</button>
+</nav>
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Introducing APEX &#8594; The post-Agile framework</div>
+    <h1>Enterprise delivery for the <em>age of AI</em></h1>
+    <p class="hero-desc">Iborrion helps enterprises deliver software and programs when AI is a teammate, not just a tool. We are the home of APEX, a delivery framework built for human-AI teams operating under enterprise-grade governance.</p>
+    <div class="hero-btns">
+      <a href="#apex" class="btn btn-primary">Explore APEX</a>
+      <a href="#services" class="btn btn-ghost">Our Services</a>
+    </div>
+  </div>
+</section>
+<section class="apex-banner" id="apex">
+  <div class="container">
+    <div class="apex-inner">
+      <div class="apex-text">
+        <div class="label">The APEX Framework</div>
+        <h2>What comes after Agile?</h2>
+        <div class="apex-thesis">Agile was built for human-only teams. APEX is built for human-AI teams.</div>
+        <p>Agile ceremonies were designed to solve coordination problems that AI has largely eliminated. APEX is an enterprise-scale operating model for teams where AI agents handle execution, humans handle judgment, and governance covers both. Five pillars, four maturity levels, one operating cadence.</p>
+        <a href="#contact" class="btn btn-primary" style="margin-top:0.5rem;">Request the Framework Document</a>
+      </div>
+      <div class="pillars-visual">
+        <div class="pillar-card"><div class="pillar-num">Pillar 1</div><h4>Outcome Architecture</h4><p>Replace backlog grooming with outcome definition. Teams commit to results, not story points.</p></div>
+        <div class="pillar-card"><div class="pillar-num">Pillar 2</div><h4>Human-AI Teaming</h4><p>Explicit roles for AI agents alongside human teammates, with clear accountability boundaries.</p></div>
+        <div class="pillar-card"><div class="pillar-num">Pillar 3</div><h4>Continuous Validation</h4><p>Replace sprint reviews with continuous delivery validation. Ship and verify, don't demo and hope.</p></div>
+        <div class="pillar-card"><div class="pillar-num">Pillar 4</div><h4>Adaptive Governance</h4><p>Enterprise controls that flex by maturity level instead of one-size-fits-all compliance gates.</p></div>
+        <div class="pillar-card full-width"><div class="pillar-num">Pillar 5</div><h4>Learning Loops</h4><p>Retrospectives become data-driven learning loops. The system improves itself, not just the team's habits.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="maturity">
+  <div class="container">
+    <div class="label">APEX Maturity Model</div>
+    <h2 class="section-title">Four levels. One path forward.</h2>
+    <p class="section-sub">Most enterprises are at Level 1. APEX gives you the roadmap to Level 4.</p>
+    <div class="maturity-track">
+      <div class="maturity-step"><div class="level">Level 1</div><h4>AI-Assisted</h4><p>AI tools augment individual work. Copilots for code, docs, and analysis. Humans own all decisions.</p></div>
+      <div class="maturity-step"><div class="level">Level 2</div><h4>AI-Paired</h4><p>AI agents handle defined task categories. Humans review, approve, and steer. Clear handoff protocols.</p></div>
+      <div class="maturity-step"><div class="level">Level 3</div><h4>AI-Delegated</h4><p>AI owns execution of full workflows. Humans define outcomes and handle exceptions. Trust is earned by track record.</p></div>
+      <div class="maturity-step"><div class="level">Level 4</div><h4>AI-Orchestrated</h4><p>AI coordinates across teams and systems. Humans govern strategy, ethics, and edge cases. The organization runs at AI speed.</p></div>
+    </div>
+  </div>
+</section>
+<section style="background:var(--surface);" id="services">
+  <div class="container">
+    <div class="label">Services</div>
+    <h2 class="section-title">What we do</h2>
+    <p class="section-sub">Senior-level program leadership and consulting for teams that need to move faster without breaking things.</p>
+    <div class="services-grid">
+      <div class="svc"><h3>APEX Adoption Consulting</h3><p>Transition your teams from Agile to APEX. Maturity assessments, pilot programs, cadence design, and governance integration for enterprises ready to operate with AI teammates.</p></div>
+      <div class="svc"><h3>AI Delivery Transformation</h3><p>Program leadership for AI/ML platform builds, AI product development from 0 to 1, and responsible AI governance. We bridge data science teams and the business.</p></div>
+      <div class="svc"><h3>Enterprise Program Management</h3><p>End-to-end delivery of cross-functional programs spanning software engineering, platform infrastructure, and cloud migration. We run the cadence and clear the blockers.</p></div>
+      <div class="svc"><h3>Cybersecurity and Governance</h3><p>IAM rollouts, SIEM/SOAR implementation, ICS network segmentation, and GRC program builds. CISM and CISA-certified program leadership for security initiatives.</p></div>
+      <div class="svc"><h3>Project Scheduling and Controls</h3><p>Primavera P6 and Microsoft Project scheduling for capital projects, construction, and plant operations. Critical path analysis, earned value, and schedule risk assessment.</p></div>
+      <div class="svc"><h3>IT Training and Certification Prep</h3><p>Hands-on training and exam preparation for PMP, CISM, CISA, AWS, Azure, SAFe, and Scrum certifications. We help professionals build real competency, not just pass the test.</p></div>
+      <div class="svc"><h3>Product and Web Development</h3><p>Ground-up product consulting for companies building websites, web applications, and IT products. From concept and architecture through build and launch.</p></div>
+      <div class="svc"><h3>Agile Transformation</h3><p>SAFe and LeSS implementations, Agile Release Train launches, Scrum coaching, and team-of-teams coordination. Frameworks that stick, not just ceremonies.</p></div>
+    </div>
+  </div>
+</section>
+<section id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-text">
+        <div class="label">About</div>
+        <h2>Senior expertise. Consulting flexibility.</h2>
+        <p>Iborrion was founded by Iboro Udomah, a Senior Technical Program Manager with over a decade of experience delivering large-scale technology programs across Fortune 500 companies and high-growth startups.</p>
+        <p>From leading AI/ML platform builds at Nike to running Agile transformations at Twilio to managing ICS network segmentation and Primavera P6 schedules for industrial operations at Mosaic, the firm brings depth across software, security, and infrastructure.</p>
+        <p>APEX grew out of this work. After years of running programs where AI was increasingly doing the execution, the gap between what Agile assumed and how teams actually operated became impossible to ignore. APEX is the framework that closes that gap.</p>
+        <div class="creds">
+          <span class="cred">PMP</span><span class="cred">CISM</span><span class="cred">CISA</span><span class="cred">AAISM</span><span class="cred">AWS Solutions Architect</span><span class="cred">Azure Security Engineer</span><span class="cred">SAFe Agilist</span><span class="cred">PSM</span><span class="cred">LeSS Practitioner</span><span class="cred">Primavera P6 Professional</span>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="about-stat"><div class="num">11+</div><div class="txt">Years in Enterprise Tech</div></div>
+        <div class="about-stat"><div class="num">10+</div><div class="txt">Industry Certifications</div></div>
+        <div class="about-stat"><div class="num">F500</div><div class="txt">Client Experience</div></div>
+        <div class="about-stat"><div class="num">3</div><div class="txt">Industries Deep</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="background:var(--surface);">
+  <div class="container">
+    <div class="label">Industries</div>
+    <h2 class="section-title">Where we work</h2>
+    <p class="section-sub">Complexity, compliance, and coordination are non-negotiable in the industries we serve.</p>
+    <div class="ind-grid">
+      <div class="ind"><span class="ind-dot"></span> Retail and E-Commerce</div>
+      <div class="ind"><span class="ind-dot"></span> Cloud Communications</div>
+      <div class="ind"><span class="ind-dot"></span> Manufacturing and Industrial</div>
+      <div class="ind"><span class="ind-dot"></span> Cybersecurity</div>
+      <div class="ind"><span class="ind-dot"></span> Energy and Environment</div>
+      <div class="ind"><span class="ind-dot"></span> AI/ML and Data Platforms</div>
+      <div class="ind"><span class="ind-dot"></span> Construction and Capital Projects</div>
+      <div class="ind"><span class="ind-dot"></span> Healthcare (HIPAA/HITECH)</div>
+    </div>
+  </div>
+</section>
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="label" style="color:var(--accent-light);">Contact</div>
+        <h2>Let's talk about your next program.</h2>
+        <p>Whether you need a senior TPM for a critical initiative, want to explore APEX for your teams, or need help building an IT product from the ground up.</p>
+        <div class="contact-line"><strong>Email</strong> &#160; hoganibii@gmail.com</div>
+        <div class="contact-line"><strong>Phone</strong> &#160; (720) 755-6576</div>
+        <div class="contact-line"><strong>Base</strong> &#160; Houston, TX (available remotely nationwide)</div>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Message Sent'; this.querySelector('button').style.background='#16a34a';">
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="text" placeholder="Company">
+        <select style="width:100%;padding:0.75rem 1rem;border:1px solid #334155;border-radius:8px;background:rgba(255,255,255,0.04);color:#fff;font-size:0.9rem;margin-bottom:0.75rem;font-family:inherit;">
+          <option value="" style="color:#475569;">What are you interested in?</option>
+          <option>APEX Framework Adoption</option>
+          <option>Program Management</option>
+          <option>Cybersecurity Advisory</option>
+          <option>Project Scheduling</option>
+          <option>IT Training / Certification Prep</option>
+          <option>Product / Web Development</option>
+          <option>Other</option>
+        </select>
+        <textarea placeholder="Tell us about your initiative..."></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+<footer>
+  <p>2026 Iborrion. Houston, TX. All rights reserved.</p>
+</footer>
+</body>
+</html>
